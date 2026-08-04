@@ -1,1 +1,97 @@
-/* You can add global styles to this file, and also import other style files */
+/* 🌙 --------------------------------------------------
+   ESTILOS GENERALES DEL MODO OSCURO (DARK MODE)
+   -------------------------------------------------- */
+
+body.dark-mode {
+  background-color: #0f172a !important; /* Fondo azul noche profundo */
+  color: #f8fafc !important; /* Texto claro */
+}
+
+/* 1. Ajustes en la Home en Dark Mode */
+body.dark-mode :host {
+  color: #f8fafc;
+}
+
+body.dark-mode h1,
+body.dark-mode p {
+  color: #f8fafc !important;
+}
+
+/* Buscador en modo oscuro */
+body.dark-mode .search-container input {
+  background-color: #1e293b;
+  color: #ffffff;
+  border-color: #334155;
+}
+
+body.dark-mode .search-container input::placeholder {
+  color: #94a3b8;
+}
+
+/* 🃏 TARJETAS POKÉMON Y VISTA DETALLE EN MODO OSCURO */
+body.dark-mode app-pokemon-card > *,
+body.dark-mode .card,
+body.dark-mode .pokemon-card,
+body.dark-mode .detail-card {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* 🖼️ FIX: Columna/Caja de la imagen (Izquierda) en el Detalle */
+body.dark-mode app-pokemon-detail .left-col,
+body.dark-mode app-pokemon-detail .left-card,
+body.dark-mode app-pokemon-detail .pokemon-image-card,
+body.dark-mode app-pokemon-detail > div > div:first-child {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Cajas internas de la ficha técnica */
+body.dark-mode .info-card,
+body.dark-mode .section-box {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* Color de texto para nombres, valores y etiquetas */
+body.dark-mode .info-value,
+body.dark-mode .ability-chip,
+body.dark-mode .pokemon-name,
+body.dark-mode .stat-name,
+body.dark-mode .stat-num,
+body.dark-mode app-pokemon-card h3,
+body.dark-mode app-pokemon-card h2,
+body.dark-mode app-pokemon-card p,
+body.dark-mode app-pokemon-card span {
+  color: #f8fafc !important;
+}
+
+/* Fondo de las barras de estadísticas */
+body.dark-mode .bar-bg {
+  background-color: #334155 !important;
+}
+
+/* Botones con estilo neutro en modo oscuro */
+body.dark-mode .back-btn,
+body.dark-mode .cry-btn {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+  border-color: #475569 !important;
+}
+
+.toast-notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 99999;
+}

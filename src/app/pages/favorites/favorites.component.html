@@ -1,0 +1,49 @@
+<div class="header-container">
+  <h1>Mis Pokémon Favoritos</h1>
+
+  <!-- Botón para volver al Inicio -->
+  <a routerLink="/" class="back-home-btn">
+    ← Volver a la Pokédex
+  </a>
+</div>
+
+@if (selectedPokemonId) {
+
+  <div class="detail-wrapper">
+    <button (click)="clearSelection()" class="back-btn">
+      ← Volver a Mis Favoritos
+    </button>
+
+    <app-pokemon-detail [pokemon]="selectedPokemonId"></app-pokemon-detail>
+  </div>
+
+} @else {
+
+  @if (favoritesService.favorites().length === 0) {
+
+    <!-- Pantalla si aún no hay favoritos -->
+    <div class="empty-state">
+      <p class="empty-icon">💔</p>
+      <h2>¡Aún no tienes favoritos!</h2>
+      <p>Haz clic en el corazón de cualquier Pokémon para guardarlo aquí.</p>
+      <a routerLink="/" class="explore-btn">Explorar Pokémon</a>
+    </div>
+
+  } @else {
+
+    <p>Tienes {{ favoritesService.favorites().length }} Pokémon guardados</p>
+
+    <div class="grid">
+      @for (pokemon of favoritesService.favorites(); track pokemon.id) {
+
+        <app-pokemon-card
+          [pokemon]="pokemon"
+          (cardClick)="selectPokemon($event)">
+        </app-pokemon-card>
+
+      }
+    </div>
+
+  }
+
+}

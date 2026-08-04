@@ -1,0 +1,354 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* 📦 CONTENEDOR PRINCIPAL CON GRID */
+.detail-card {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 30px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+}
+
+/* Columna Izquierda */
+.left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f8fafc;
+  padding: 25px;
+  border-radius: 20px;
+  position: relative;
+}
+
+.pokemon-id {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #94a3b8;
+}
+
+/* ✨ BOTÓN SHINY */
+.shiny-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: #ffffff;
+  color: #64748b;
+  border: 2px solid #e2e8f0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.shiny-btn:hover {
+  transform: translateY(-2px);
+  border-color: #f1c40f;
+  color: #d69e2e;
+}
+
+.shiny-btn.active {
+  background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+  color: #ffffff;
+  border-color: #f1c40f;
+  box-shadow: 0 4px 12px rgba(241, 196, 15, 0.45);
+}
+
+.img-container img {
+  width: 240px;
+  height: 240px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.15));
+  transition: all 0.4s ease;
+}
+
+.img-container img:hover {
+  transform: scale(1.08);
+}
+
+/* ✨ Resplandor Dorado al activar Shiny */
+.img-container img.shiny-effect {
+  filter: drop-shadow(0 0 20px rgba(241, 196, 15, 0.8)) drop-shadow(0 10px 15px rgba(0, 0, 0, 0.15));
+  animation: shinyPulse 2s infinite alternate;
+}
+
+.pokemon-name {
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  margin: 15px 0 10px 0;
+  color: #1e293b;
+}
+
+/* 🏷️ BADGES DE TIPOS Y SUS COLORES */
+.types-container {
+  display: flex;
+  gap: 8px;
+}
+
+.type-badge {
+  padding: 6px 18px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.type-grass { background-color: #78C850; }
+.type-poison { background-color: #A040A0; }
+.type-fire { background-color: #F08030; }
+.type-water { background-color: #6890F0; }
+.type-bug { background-color: #A8B820; }
+.type-normal { background-color: #A8A878; }
+.type-electric { background-color: #F8D030; color: #333; }
+.type-ground { background-color: #E0C068; }
+.type-fairy { background-color: #EE99AC; }
+.type-fighting { background-color: #C03028; }
+.type-psychic { background-color: #F85888; }
+.type-rock { background-color: #B8A038; }
+.type-ghost { background-color: #705898; }
+.type-ice { background-color: #98D8D8; }
+.type-dragon { background-color: #7038F8; }
+.type-flying {
+  background: linear-gradient(135deg, #B3C5FF 0%, #8CA8FF 100%);
+  color: #ffffff;
+}
+.type-steel { background-color: #B8B8D0; }
+.type-dark { background-color: #705848; }
+
+/* Columna Derecha */
+.right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.physical-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.info-card {
+  background: #f1f5f9;
+  padding: 12px 18px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.info-label {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.info-value {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.section-box h3 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  color: #475569;
+}
+
+.abilities-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ability-chip {
+  background: #e2e8f0;
+  color: #334155;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: capitalize;
+  font-size: 0.9rem;
+}
+
+/* 📊 Barras de estadísticas */
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 110px 35px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.stat-name {
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.stat-num {
+  font-weight: 800;
+  color: #1e293b;
+  text-align: right;
+}
+
+.bar-bg {
+  background: #e2e8f0;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease-out;
+}
+
+/* 🔊 BOTÓN DE GRITO Y ANIMACIÓN DE SONIDO */
+.cry-btn {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-left: 8px;
+  vertical-align: middle;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.cry-btn:hover {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+  transform: scale(1.15);
+}
+
+.cry-btn.playing {
+  background: #e74c3c;
+  border-color: #c0392b;
+  animation: soundPulse 0.4s infinite alternate;
+}
+
+/* 🧬 CADENA DE EVOLUCIONES */
+.evolution-section {
+  grid-column: 1 / -1; /* 👈 TRUCO CLAVE: Ocupa todo el ancho en CSS Grid */
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid #f0f0f0;
+  width: 100%;
+}
+
+.evolution-section h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: #1e293b;
+}
+
+.evolution-chain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.evo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-width: 100px;
+}
+
+.evo-card:hover {
+  transform: translateY(-4px);
+  border-color: #3b82f6;
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.2);
+}
+
+/* Marca de selección para el Pokémon que estás viendo actualmente */
+.evo-card.active {
+  border-color: #ff4b4b;
+  background-color: #fef2f2;
+}
+
+.evo-card img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.evo-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+  margin-top: 6px;
+  color: #1e293b;
+}
+
+.evo-id {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.evo-arrow {
+  font-size: 1.4rem;
+  color: #94a3b8;
+  font-weight: bold;
+}
+
+/* 🎬 ANIMACIONES */
+@keyframes shinyPulse {
+  0% { filter: drop-shadow(0 0 12px rgba(241, 196, 15, 0.6)) drop-shadow(0 10px 15px rgba(0, 0, 0, 0.15)); }
+  100% { filter: drop-shadow(0 0 25px rgba(241, 196, 15, 0.95)) drop-shadow(0 10px 15px rgba(0, 0, 0, 0.15)); }
+}
+
+@keyframes soundPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.25) rotate(10deg); }
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+  .detail-card {
+    grid-template-columns: 1fr;
+  }
+}

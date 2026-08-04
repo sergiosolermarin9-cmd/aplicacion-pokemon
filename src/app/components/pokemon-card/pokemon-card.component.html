@@ -1,0 +1,22 @@
+<div class="card" (click)="onClick()">
+
+  <!-- 🏷️ INSIGNIAS SUPERIORES -->
+  <div class="card-badges">
+    <!-- ⚔️ Icono si está en el equipo -->
+    @if (TeamService.isInTeam(pokemon?.id)) {
+      <span class="team-badge-icon" title="En tu equipo">⚔️</span>
+    }
+
+    <!-- Botón de favorito interactivo -->
+    <button type="button" class="fav-btn" (click)="toggleFav($event)">
+      {{ favoritesService.isFavorite(pokemon?.id) ? '❤️' : '🤍' }}
+    </button>
+  </div>
+
+  <img [src]="pokemon?.image" [alt]="pokemon?.name" />
+
+  <h3>{{ pokemon?.name }}</h3>
+
+  <p>#{{ pokemon?.id }}</p>
+</div>
+

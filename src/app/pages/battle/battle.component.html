@@ -1,0 +1,99 @@
+<div class="battle-container">
+  <!-- 🏟️ ARENA DE COMBATE -->
+  <div class="arena">
+    <!-- Rival (Arriba) -->
+    @if (battleService.enemyPokemon(); as enemy) {
+      <div class="pokemon-card enemy">
+        <div class="status-box">
+          <span class="pokemon-name">{{ enemy.name | titlecase }}</span>
+          <div class="hp-bar">
+            <div class="hp-fill"
+                 [style.width.%]="battleService.enemyHp()"
+                 [class.warning]="battleService.enemyHp() < 50"
+                 [class.danger]="battleService.enemyHp() < 20">
+            </div>
+          </div>
+          <span class="hp-text">{{ battleService.enemyHp() }} / 100 HP</span>
+        </div>
+        <img [src]="enemy.sprites.front_default" [alt]="enemy.name" class="sprite rival-img">
+      </div>
+    }
+
+    <!-- Jugador (Abajo) -->
+    @if (battleService.activePlayerPokemon(); as player) {
+      <div class="pokemon-card player">
+        <img [src]="player.sprites.front_default" [alt]="player.name" class="sprite player-img">
+        <div class="status-box">
+          <span class="pokemon-name">{{ player.name | titlecase }}</span>
+          <div class="hp-bar">
+            <!-- ⚡ Vida independiente usando activePlayerHp -->
+            <div class="hp-fill"
+                 [style.width.%]="battleService.activePlayerHp"
+                 [class.warning]="battleService.activePlayerHp < 50"
+                 [class.danger]="battleService.activePlayerHp < 20">
+            </div>
+          </div>
+          <span class="hp-text">{{ battleService.activePlayerHp }} / 100 HP</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- 🎮 PANEL DE CONTROL -->
+  <div class="controls-grid">
+    <!-- Movimientos -->
+    <div class="panel">
+      <h3>⚔️ Movimientos</h3>
+      <div class="moves-grid">
+        @for (move of activeMoves; track move.name) {
+          <button
+            class="move-btn"
+            [disabled]="!battleService.isPlayerTurn() || battleService.enemyHp() <= 0 || battleService.activePlayerHp <= 0"
+            (click)="useMove(move)">
+            <strong>{{ move.name }}</strong>
+            <span class="badge">{{ move.type | uppercase }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Cambio de Equipo -->
+    <div class="panel">
+      <h3>🔄 Cambiar Pokémon</h3>
+      <div class="team-list">
+        @for (pkmn of teamService.team(); track pkmn.id) {
+          <button
+            class="team-btn"
+            [disabled]="pkmn.id === battleService.activePlayerPokemon()?.id || battleService.enemyHp() <= 0 || (!battleService.isPlayerTurn() && battleService.activePlayerHp > 0)"
+            (click)="switchPokemon(pkmn)">
+            <img [src]="pkmn.sprites.front_default" width="35" height="35" [alt]="pkmn.name">
+            <span>{{ pkmn.name | titlecase }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- 📜 REGISTRO -->
+  <div class="log-panel">
+    <h3>📜 Historial</h3>
+    <div class="log-box">
+      @for (log of battleService.battleLog(); track $index) {
+        <p [class.latest]="$index === 0">{{ log }}</p>
+      }
+    </div>
+  </div>
+
+  <!-- 🏆 MODAL DE VICTORIA -->
+  @if (battleService.enemyHp() <= 0) {
+    <div class="victory-overlay">
+      <div class="victory-card">
+        <h2>🎉 ¡VICTORIA! 🎉</h2>
+        <p>Has derrotado a <strong>{{ battleService.enemyPokemon()?.name | titlecase }}</strong>.</p>
+        <button class="pokedex-btn" (click)="goToPokedex()">
+          📖 Volver a la Pokédex
+        </button>
+      </div>
+    </div>
+  }
+</div>

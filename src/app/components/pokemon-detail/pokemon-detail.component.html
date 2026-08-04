@@ -1,0 +1,134 @@
+@if (pokemon) {
+  <div class="detail-card">
+
+    <!-- Columna Izquierda: Imagen y Datos Principales -->
+    <div class="left-col">
+      <span class="pokemon-id">#{{ pokemon.id | number:'3.0-0' }}</span>
+
+      <!-- ✨ BOTÓN SHINY / VARIOCOLOR -->
+      <button
+        class="shiny-btn"
+        [class.active]="isShiny"
+        (click)="toggleShiny()"
+        title="Ver versión Shiny (Variocolor)">
+        ✨ {{ isShiny ? 'Modo Shiny ON' : 'Shiny' }}
+      </button>
+
+      <button
+        class="team-btn"
+        [class.in-team]="teamService.isInTeam(pokemon.id)"
+        (click)="toggleTeamMember()">
+        {{ teamService.isInTeam(pokemon.id) ? '❌ Quitar del Equipo' : '➕ Añadir al Equipo' }}
+      </button>
+
+
+      <div class="img-container">
+        <img
+          [src]="isShiny
+            ? (pokemon.sprites?.other?.['official-artwork']?.front_shiny || pokemon.sprites?.front_shiny)
+            : (pokemon.sprites?.other?.['official-artwork']?.front_default || pokemon.sprites?.front_default)"
+          [alt]="pokemon.name"
+          [class.shiny-effect]="isShiny"
+        />
+      </div>
+
+      <!-- 🔊 NOMBRE + BOTÓN DE AUDIO -->
+      <h2 class="pokemon-name">
+        {{ pokemon.name }} {{ isShiny ? '✨' : '' }}
+        <button
+          class="cry-btn"
+          [class.playing]="isPlayingSound"
+          (click)="playCry()"
+          title="Escuchar grito oficial">
+          🔊
+        </button>
+      </h2>
+
+      <!-- 🏷️ Tipos de Pokémon con Badges en Color -->
+      <div class="types-container">
+        @for (typeInfo of pokemon.types; track typeInfo.type.name) {
+          <span class="type-badge" [ngClass]="'type-' + typeInfo.type.name">
+            {{ typeInfo.type.name }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- Columna Derecha: Físico, Habilidades y Estadísticas -->
+    <div class="right-col">
+
+      <!-- Datos físicos -->
+      <div class="physical-grid">
+        <div class="info-card">
+          <span class="info-label">📏 Altura</span>
+          <span class="info-value">{{ pokemon.height / 10 }} m</span>
+        </div>
+        <div class="info-card">
+          <span class="info-label">⚖️ Peso</span>
+          <span class="info-value">{{ pokemon.weight / 10 }} kg</span>
+        </div>
+      </div>
+
+      <!-- Habilidades -->
+      <div class="section-box">
+        <h3>Habilidades</h3>
+        <div class="abilities-list">
+          @for (abilityInfo of pokemon.abilities; track abilityInfo.ability.name) {
+            <span class="ability-chip">{{ abilityInfo.ability.name }}</span>
+          }
+        </div>
+      </div>
+
+      <!-- Estadísticas Base con Barras -->
+      <div class="section-box">
+        <h3>Estadísticas Base</h3>
+        <div class="stats-list">
+          @for (stat of pokemon.stats; track stat.stat.name) {
+            <div class="stat-row">
+              <span class="stat-name">{{ stat.stat.name }}</span>
+              <span class="stat-num">{{ stat.base_stat }}</span>
+              <div class="bar-bg">
+                <div
+                  class="bar-fill"
+                  [style.width.%]="(stat.base_stat / 160) * 100">
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 🧬 CADENA DE EVOLUCIONES (NUEVA SECCIÓN) -->
+    @if (evolutions && evolutions.length > 1) {
+      <div class="evolution-section">
+        <h3>🧬 Línea Evolutiva</h3>
+
+        <div class="evolution-chain">
+          @for (evo of evolutions; track evo.id; let last = $last) {
+            <div
+              class="evo-card"
+              [class.active]="evo.id === pokemon.id"
+              (click)="selectEvolution(evo)">
+              <img [src]="evo.image" [alt]="evo.name" />
+              <span class="evo-name">{{ evo.name }}</span>
+              <span class="evo-id">#{{ evo.id | number:'3.0-0' }}</span>
+            </div>
+
+            @if (!last) {
+              <div class="evo-arrow">➔</div>
+            }
+          }
+        </div>
+      </div>
+    }
+
+  </div>
+}
+
+
+
+
+
+

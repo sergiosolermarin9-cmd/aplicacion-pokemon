@@ -1,0 +1,92 @@
+<div class="header-container">
+  <h1>Pokédex Interactiva</h1>
+
+  <div class="header-actions">
+    <!-- 🌙 BOTÓN DARK MODE -->
+    <button class="theme-btn" (click)="toggleDarkMode()" title="Cambiar Tema">
+      {{ isDarkMode ? '☀️ Modo Claro' : '🌙 Modo Oscuro' }}
+    </button>
+
+    <!-- ⚔️ NUEVO BOTÓN DE COMBATE -->
+    <a routerLink="/battle" class="battle-box-btn">
+      <span class="battle-icon">⚔️</span>
+      <span class="btn-text">Combate</span>
+    </a>
+
+    <!-- 🎮 Botón de Minijuego -->
+    <a routerLink="/game" class="game-box-btn">
+      <span class="game-icon">🎮</span>
+      <span class="btn-text">Minijuego</span>
+    </a>
+
+    <!-- 🛡️ Mi Equipo Pokémon -->
+    <a routerLink="/team" class="team-box-btn">
+      <span class="shield-icon">🛡️</span>
+      <span class="btn-text">Mi Equipo</span>
+      <span class="team-badge">
+        {{ teamService.team().length }}/6
+      </span>
+    </a>
+
+    <!-- ⭐ Mis Favoritos -->
+    <a routerLink="/favorites" class="fav-box-btn">
+      <span class="star-icon">★</span>
+      <span class="btn-text">Mis Favoritos</span>
+      <span class="fav-badge">
+        {{ favoritesService.favorites().length }}
+      </span>
+    </a>
+  </div>
+</div>
+
+@if (selectedPokemonId) {
+
+  <div class="detail-wrapper">
+    <button (click)="clearSelection()" class="back-btn">
+      ← Volver al listado
+    </button>
+
+    <app-pokemon-detail
+      [pokemon]="selectedPokemonId"
+      (onSelectPokemon)="onEvolutionSelected($event)">
+    </app-pokemon-detail>
+  </div>
+
+} @else {
+
+  <!-- Si NO hay nada seleccionado, muestra el filtro y la lista -->
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="Buscar Pokémon..."
+      [(ngModel)]="search"
+      (input)="filterPokemon()">
+  </div>
+
+  <!-- 🏷️ BARRA DE FILTROS POR TIPO -->
+  <div class="type-filters">
+    @for (t of types; track t) {
+      <button
+        class="filter-btn"
+        [class.active]="selectedType === t"
+        [ngClass]="t !== 'todos' ? 'type-' + t : 'type-todos'"
+        (click)="selectType(t)">
+        {{ t }}
+      </button>
+    }
+  </div>
+
+  <p>Total Pokémon: {{ filteredPokemons.length }}</p>
+
+  <div class="grid">
+    @for (pokemon of filteredPokemons; track pokemon.id) {
+
+      <app-pokemon-card
+        [pokemon]="pokemon"
+        (cardClick)="selectPokemon($event)">
+      </app-pokemon-card>
+
+    }
+  </div>
+
+}

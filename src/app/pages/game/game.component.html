@@ -1,0 +1,91 @@
+<div class="game-container">
+
+  <!-- Marcadores superior -->
+  <div class="header">
+    <a routerLink="/" class="back-btn">← Pokédex</a>
+    <h1>¿Quién es este Pokémon?</h1>
+
+    <div class="stats-bar">
+      <!-- Vidas -->
+      <div class="lives-container" title="Vidas restantes">
+        @for (heart of [1, 2, 3]; track heart) {
+          <span class="heart" [class.lost]="heart > lives">❤️</span>
+        }
+      </div>
+
+      <!-- Puntuación actual y Máxima -->
+      <div class="scores">
+        <span class="score-badge">Puntos: {{ score }}</span>
+        <span class="highscore-badge">🏆 Récord: {{ highScore }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE GAME OVER -->
+  @if (isGameOver) {
+    <div class="game-over-card">
+      <p class="skull-icon">😵</p>
+      <h2>¡GAME OVER!</h2>
+      <p>Te has quedado sin vidas.</p>
+
+      <div class="final-score-box">
+        <p>Puntuación Final: <strong>{{ score }} pts</strong></p>
+        <p>Tu Récord: <strong>{{ highScore }} pts</strong></p>
+      </div>
+
+      <button (click)="startNewGame()" class="restart-btn">
+        🔄 Jugar de nuevo
+      </button>
+    </div>
+  } @else {
+
+    <!-- PANTALLA DE JUEGO -->
+    @if (isLoading) {
+      <div class="loading-box">
+        <p>Un Pokémon salvaje se acerca...</p>
+      </div>
+    } @else if (targetPokemon) {
+
+      <div class="stage">
+        <!-- Silueta o Imagen coloreada -->
+        <img
+          [src]="targetPokemon.sprites.other['official-artwork'].front_default || targetPokemon.sprites.front_default"
+          [class.silhouette]="!isRevealed"
+          [class.revealed]="isRevealed"
+          alt="¿Quién es este Pokémon?"
+        />
+      </div>
+
+      <!-- 4 Opciones -->
+      <div class="options-grid">
+        @for (option of options; track option.id) {
+          <button
+            (click)="checkAnswer(option)"
+            [disabled]="isRevealed"
+            [class.correct]="isRevealed && option.id === targetPokemon.id"
+            class="option-btn">
+            {{ option.name }}
+          </button>
+        }
+      </div>
+
+      <!-- Mensaje de acierto / fallo -->
+      @if (isRevealed) {
+        <div class="result-box" [class.success]="userGuessedCorrectly" [class.fail]="!userGuessedCorrectly">
+          @if (userGuessedCorrectly) {
+            <h2>🎉 ¡Correcto! Es {{ targetPokemon.name }} (+10 pts)</h2>
+          } @else {
+            <h2>💔 ¡Vaya! Era {{ targetPokemon.name }} (-1 vida)</h2>
+          }
+
+          <button (click)="startNewRound()" class="next-btn">
+            Siguiente Pokémon →
+          </button>
+        </div>
+      }
+
+    }
+
+  }
+
+</div>

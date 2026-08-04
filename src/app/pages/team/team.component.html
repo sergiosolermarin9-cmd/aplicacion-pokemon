@@ -1,0 +1,54 @@
+<div class="team-container">
+
+  <!-- ⬅️ BOTÓN DE RETORNO Y CABECERA -->
+  <div class="team-header">
+    <a routerLink="/" class="back-btn">
+      <span class="arrow">←</span> Volver a la Pokédex
+    </a>
+    <h2>⚔️ Mi Equipo Pokémon</h2>
+    <span class="counter-badge">{{ teamService.team().length }} / 6 Integrantes</span>
+  </div>
+
+  <!-- 🎯 GRID DE SLOTS -->
+  <div class="slots-grid">
+    @for (slotIndex of [0, 1, 2, 3, 4, 5]; track slotIndex) {
+      @let member = teamService.team()[slotIndex];
+
+      <div class="team-slot" [class.empty]="!member">
+        @if (member) {
+          <button
+            class="remove-btn"
+            (click)="teamService.removeFromTeam(member.id)"
+            title="Quitar del equipo">
+            ×
+          </button>
+
+          <div class="sprite-box">
+            <img
+              [src]="member.sprites?.other?.['official-artwork']?.front_default || member.sprites?.front_default"
+              [alt]="member.name">
+          </div>
+
+          <span class="member-name">{{ member.name }}</span>
+
+          @if (member.types) {
+            <div class="types-container">
+              @for (t of member.types; track t.type.name) {
+                <span class="type-badge" [class]="'type-' + t.type.name">
+                  {{ t.type.name }}
+                </span>
+              }
+            </div>
+          }
+        } @else {
+          <a routerLink="/" class="empty-placeholder">
+            <div class="plus-circle">+</div>
+            <span>Hueco Libre</span>
+            <small>Añadir Pokémon</small>
+          </a>
+        }
+      </div>
+    }
+  </div>
+
+</div>
